@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chai & Cigarette Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1 class="title">
+                <span class="title-emoji">☕</span>
+                Chai & Cig Tracker
+                <span class="title-emoji">🚬</span>
+            </h1>
+            <p class="subtitle">Track your daily intake. Stay aware. Stay in control.</p>
+            <div class="date-display" id="dateDisplay"></div>
+        </header>
+
+        <section class="counters">
+            <div class="counter-card chai-card">
+                <div class="counter-icon">☕</div>
+                <div class="counter-label">Chai Today</div>
+                <div class="counter-value" id="chaiCount">0</div>
+                <div class="counter-actions">
+                    <button class="btn btn-decrease" data-type="chai" data-action="decrease" aria-label="Decrease chai">−</button>
+                    <button class="btn btn-increase" data-type="chai" data-action="increase" aria-label="Increase chai">+</button>
+                </div>
+                <div class="counter-cost">₹<span id="chaiCost">0</span> spent</div>
+            </div>
+
+            <div class="counter-card cig-card">
+                <div class="counter-icon">🚬</div>
+                <div class="counter-label">Cigarettes Today</div>
+                <div class="counter-value" id="cigCount">0</div>
+                <div class="counter-actions">
+                    <button class="btn btn-decrease" data-type="cig" data-action="decrease" aria-label="Decrease cigarettes">−</button>
+                    <button class="btn btn-increase" data-type="cig" data-action="increase" aria-label="Increase cigarettes">+</button>
+                </div>
+                <div class="quick-add">
+                    <button class="btn-quick" data-type="cig" data-action="add" data-amount="5">+5</button>
+                    <button class="btn-quick" data-type="cig" data-action="add" data-amount="10">+10</button>
+                </div>
+                <div class="counter-cost">₹<span id="cigCost">0</span> spent</div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <h2 class="section-title">Lifetime Stats</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-label">Total Chai</div>
+                    <div class="stat-value" id="totalChai">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Total Cigs</div>
+                    <div class="stat-value" id="totalCig">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Days Tracked</div>
+                    <div class="stat-value" id="totalDays">0</div>
+                </div>
+                <div class="stat-box stat-money">
+                    <div class="stat-label">Total Spent</div>
+                    <div class="stat-value" id="totalSpent">₹0</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings">
+            <h2 class="section-title">Pricing</h2>
+            <div class="settings-grid">
+                <div class="setting-row">
+                    <label for="chaiPrice">Price per chai (₹)</label>
+                    <input type="number" id="chaiPrice" min="0" step="1" value="15">
+                </div>
+                <div class="setting-row">
+                    <label for="cigPrice">Price per cigarette (₹)</label>
+                    <input type="number" id="cigPrice" min="0" step="1" value="20">
+                </div>
+            </div>
+        </section>
+
+        <section class="history">
+            <div class="history-header">
+                <h2 class="section-title">History</h2>
+                <button class="btn-clear" id="clearAll">Clear All</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <p class="empty-state">No history yet. Start tracking!</p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>All data stored locally in your browser.</p>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
